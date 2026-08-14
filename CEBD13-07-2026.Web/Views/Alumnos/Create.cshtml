@@ -1,0 +1,168 @@
+﻿@model CEBD13_07_2026.Web.Models.CrearAlumnoDto
+using CEBD13_07_2026.Web.Models;
+
+@{
+    ViewData["Title"] = "Agregar Alumno";
+}
+
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <div>
+            <h2 class="fw-bold text-dark m-0">Agregar Alumno</h2>
+            <p class="text-muted small m-0">Ingresa la información del alumno</p>
+        </div>
+
+        <a asp-controller="Alumnos"
+           asp-action="Index"
+           class="btn btn-outline-secondary btn-sm px-3">
+            Regresar
+        </a>
+    </div>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger mb-4">@ViewBag.ErrorMessage</div>
+    }
+
+    <form asp-controller="Alumnos" asp-action="Create" method="post">
+
+        <div class="card shadow-sm border-0 bg-white mb-5">
+            <div class="card-body p-4">
+
+                <!-- INFORMACIÓN ACADÉMICA -->
+                <div class="mb-4">
+                    <h5 class="text-primary fw-bold mb-3 border-bottom pb-2">Información académica</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Matricula" class="form-label fw-semibold">Matrícula</label>
+                            <input asp-for="Matricula" class="form-control" placeholder="Ej. 20260001" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="IdCarrera" class="form-label fw-semibold">Carrera</label>
+                            <select asp-for="IdCarrera" class="form-select" required>
+                                <option value="">Selecciona una carrera</option>
+                                @if (ViewBag.Carreras is List<CarreraDto> carreras)
+                                {
+                                    foreach (var item in carreras)
+                                    {
+                                        <option value="@item.IdCarrera">@item.Nombre</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DATOS PERSONALES -->
+                <div class="mb-4">
+                    <h5 class="text-primary fw-bold mb-3 border-bottom pb-2">Datos personales</h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label asp-for="Nombre" class="form-label fw-semibold">Nombre</label>
+                            <input asp-for="Nombre" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="ApellidoPaterno" class="form-label fw-semibold">Apellido paterno</label>
+                            <input asp-for="ApellidoPaterno" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="ApellidoMaterno" class="form-label fw-semibold">Apellido materno</label>
+                            <input asp-for="ApellidoMaterno" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="IdGenero" class="form-label fw-semibold">Género</label>
+                            <select asp-for="IdGenero" class="form-select" required>
+                                <option value="">Selecciona una opción</option>
+                                @if (ViewBag.Generos is List<GeneroDto> generos)
+                                {
+                                    foreach (var item in generos)
+                                    {
+                                        <option value="@item.IdGenero">@item.Nombre</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOMICILIO -->
+                <div class="mb-4">
+                    <h5 class="text-primary fw-bold mb-3 border-bottom pb-2">Domicilio</h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label asp-for="IdEstado" class="form-label fw-semibold">Estado</label>
+                            <select asp-for="IdEstado" class="form-select" required>
+                                <option value="">Selecciona un estado</option>
+                                @if (ViewBag.Estados is List<EstadoDto> estados)
+                                {
+                                    foreach (var item in estados)
+                                    {
+                                        <option value="@item.IdEstado">@item.Nombre</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="IdMunicipio" class="form-label fw-semibold">Municipios</label>
+                            <select asp-for="IdMunicipio" class="form-select" required>
+                                <option value="">Selecciona un municipio</option>
+                                @if (ViewBag.Municipios is List<MunicipioDto> municipios)
+                                {
+                                    foreach (var item in municipios)
+                                    {
+                                        <option value="@item.IdMunicipio">@item.Nombre</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="IdLocalidad" class="form-label fw-semibold">Localidades</label>
+                            <select asp-for="IdLocalidad" class="form-select" required>
+                                <option value="">Selecciona una localidad</option>
+                                @if (ViewBag.Localidades is List<LocalidadDto> localidades)
+                                {
+                                    foreach (var item in localidades)
+                                    {
+                                        <option value="@item.IdLocalidad">@item.Nombre</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <!-- CAMPOS DE DIRECCIÓN DETALLADA -->
+                        <div class="col-md-4">
+                            <label asp-for="NumeroExterior" class="form-label fw-semibold">Número exterior</label>
+                            <input asp-for="NumeroExterior" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="NumeroInterior" class="form-label fw-semibold">Número interior</label>
+                            <input asp-for="NumeroInterior" class="form-control" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="CodigoPostal" class="form-label fw-semibold">Código postal</label>
+                            <input asp-for="CodigoPostal" class="form-control" required />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTONES -->
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a asp-controller="Alumnos" asp-action="Index" class="btn btn-outline-secondary px-4">Cancelar</a>
+                    <button type="submit" class="btn btn-primary px-4 fw-bold">Guardar Alumno</button>
+                </div>
+
+            </div>
+        </div>
+
+    </form>
+</div>

@@ -1,0 +1,6 @@
+@CEBD13_07_2026.Api_HostAddress = http://localhost:5205
+
+GET {{CEBD13_07_2026.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

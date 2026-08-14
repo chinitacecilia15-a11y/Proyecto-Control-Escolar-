@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CEBD13-07-2026.Api/ControlEscolarBaseDeDatos.Api.csproj" />
+  <Project Path="CEBD13-07-2026.Web/ControlEscolarBaseDeDatos.Web.csproj" />
+</Solution>
